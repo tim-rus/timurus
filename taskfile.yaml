@@ -3,3 +3,58 @@ version: 3
 set: [pipefail]
 
 tasks:
+
+
+  # DEV MODE
+
+  dev:up:
+    desc: "Ups dev mode infrastructure"
+    cmd: |
+      docker compose --env-file .env.dev -f ./infra/compose.dev.yaml up --build --wait && \
+      docker compose --env-file .env.dev -f ./infra/compose.dev.yaml logs -f
+
+  dev:down:
+    desc: "Downs dev mode infrastructure"
+    cmd: docker compose --env-file .env -f ./infra/compose.dev.yaml down --remove-orphans
+
+  dev:
+    desc: "Runs system in dev mode"
+    deps: [dev:example]
+
+  dev:example:
+    desc: "Example task: shows how to run streaming logs to files"
+    cmd: mkdir -p ./logs && echo "not implemented" 2>&1 | tee ./logs/example.jsonl
+
+
+  # TESTS
+
+  test:
+    desc: "Run tests"
+    deps: [test:example]
+
+  test:example:
+    desc: "Example task: shows how to run tests streaming logs to files"
+    cmd: mkdir -p ./logs && echo "not implemented" 2>&1 | tee ./logs/test_example.log
+
+
+  # PROD
+
+  up:
+    desc: "Ups system in Docker Compose"
+    cmd: docker compose --env-file .env -f ./infra/compose.yaml up -d --build --wait
+
+  down:
+    desc: "Downs system in Docker Compose"
+    cmd: docker compose --env-file .env -f ./infra/compose.yaml down --remove-orphans
+
+
+  # CONTRACTS
+
+  proto:
+    desc: "Generates proto code"
+    deps: []
+
+  proto:example:
+    desc: "Example task: shows how to run proto code generation"
+    dir: ./contracts
+    cmd: buf generate --template buf.example.gen.yaml
