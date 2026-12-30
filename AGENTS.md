@@ -42,7 +42,7 @@
 
 
 **docs:**
-- `./README.md` is for humans: update only when setup, usage, or user-facing behavior changes
+- `./README.md` is for humans: update only when setup, usage, or user-facing behavior changes; in Russian
 - `./docs/*` is for AI agents:
   - **read before explore:** always read `./docs/*` first to orient yourself before searching or reading source files
   - **maintain a project map:** keep an up-to-date directory/module map in `./docs/map.md` (key files, entry points, responsibilities) so future runs don't have to scan the repo
